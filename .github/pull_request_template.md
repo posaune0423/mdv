@@ -43,4 +43,4 @@
 
 - [ ] Explained the change, its reason, and the rollback.
 - [ ] Included visual evidence or explained why it does not apply.
-- [ ] Ran applicable checks (`cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets --all-features -- -D warnings`, and `cargo test --workspace --all-targets --all-features`) or recorded what CI covers.
+- [ ] Ran the checks in `docs/DEVELOPMENT.md` or recorded what CI covers, and kept tracked text in English.

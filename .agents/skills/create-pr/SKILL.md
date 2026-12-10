@@ -33,14 +33,14 @@ Follow these exact steps:
 9. Use `git diff origin/main...` to review the full PR diff
 10. Check if a PR already exists for this branch:
 
+Use `.github/pull_request_template.md` for the PR description. Keep the headings in order and fill each section with the evidence for all commits in the PR. Mark inapplicable sections with a reason.
+
 - **If PR exists**:
   - Draft/update the description in a temp file (e.g. `/tmp/pr-body.txt`).
   - Update the PR body using the non-deprecated script:
     - `./.agents/skills/create-pr/scripts/pr-body-update.sh --file /tmp/pr-body.txt`
   - Re-fetch the body with `gh pr view --json body --jq .body` to confirm it changed.
-- **If no PR exists**: Use `gh pr create --base main` to create a new PR. Keep the title under 80 characters and the description under five sentences.
-
-The PR description should summarize ALL commits in the PR, not just the latest changes.
+- **If no PR exists**: Draft the description in a temporary file and run `gh pr create --base main --title "$pr_title" --body-file "$pr_body_file"`. Keep the title under 80 characters.
 
 ## Phase 3: Monitor CI and Address Issues
 

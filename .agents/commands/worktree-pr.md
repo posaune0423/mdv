@@ -153,40 +153,17 @@ Create a pull request using `gh pr create`.
 
 #### PR Body Template
 
-```markdown
-## Summary
-
-<1-3 bullet points summarizing the overall changes>
-
-## Changes
-
-<List major changes by file/module>
-
-### ${scope1}
-
-- ${change1}
-- ${change2}
-
-### ${scope2}
-
-- ${change3}
-
-## Test plan
-
-- [ ] <test item 1>
-- [ ] <test item 2>
-```
+Copy `.github/pull_request_template.md` to a temporary file and set `pr_body_file` to its path. Fill the sections for all changes in the PR. Keep the section order and explain any inapplicable sections.
 
 #### Command
 
+Set `base_branch` to the requested base branch or to `main` by default.
+
 ```bash
 gh pr create \
-  --base ${base-branch} \
+  --base "$base_branch" \
   --title "${pr_title}" \
-  --body "$(cat <<'EOF'
-${pr_body}
-EOF
-)"
+  --body-file "${pr_body_file}"
 ```
 
 ### 7. Final Verification
